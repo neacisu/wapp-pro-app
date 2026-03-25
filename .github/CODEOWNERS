@@ -1,0 +1,21 @@
+# Proprietari de cod — wapp-pro-app
+# Sintaxă: <pattern> <@user sau email>
+# Documentație: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Proprietar implicit pentru tot repo-ul
+* @neacisu
+
+# Configurații deployment Evolution API
+evolution-wapp/ @neacisu
+
+# Scripturi critice (deploy, secrets, ufw)
+evolution-wapp/scripts/ @neacisu
+
+# Configurații proxy și rețea
+evolution-wapp/deploy/ @neacisu
+
+# GitHub Actions — CI/CD
+.github/workflows/ @neacisu
+
+# Documentație și planuri
+*.md @neacisu

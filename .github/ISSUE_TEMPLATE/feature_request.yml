@@ -1,0 +1,51 @@
+name: Feature Request
+description: Propune o funcționalitate nouă sau o îmbunătățire
+title: "[feat]: "
+labels: ["enhancement"]
+assignees:
+  - neacisu
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Descrie funcționalitatea dorită cât mai clar posibil.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema pe care o rezolvă
+      description: Ce problemă sau limitare adresează această funcționalitate?
+      placeholder: "Ex: În prezent nu există o modalitate de a bulk-adăuga instanțe WhatsApp..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Soluția propusă
+      description: Cum ar trebui să funcționeze?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternative considerate
+      description: Ai considerat alte abordări?
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Prioritate estimată
+      options:
+        - P0 — Blocker (necesar pentru lansare)
+        - P1 — Important (adaugă valoare semnificativă)
+        - P2 — Nice-to-have
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context suplimentar
+      description: Mockup-uri, referințe, link-uri relevante

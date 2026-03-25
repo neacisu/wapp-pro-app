@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentație
+    url: https://github.com/neacisu/wapp-pro-app/blob/main/README.md
+    about: Citește documentația înainte de a deschide un issue
+  - name: Securitate
+    url: https://github.com/neacisu/wapp-pro-app/blob/main/SECURITY.md
+    about: Raportează vulnerabilități de securitate prin email, NU prin issues publice

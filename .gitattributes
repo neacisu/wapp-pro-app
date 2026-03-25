@@ -1,0 +1,38 @@
+# Git Attributes — wapp-pro-app
+# Normalizare line endings și tratare fișiere binare
+
+# Setare implicită: normalizare LF pe repo, conversie auto pe checkout
+* text=auto eol=lf
+
+# Shell scripts — LF obligatoriu
+*.sh text eol=lf
+*.bash text eol=lf
+
+# Fișiere de configurare
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.cfg text eol=lf
+*.conf text eol=lf
+*.ini text eol=lf
+*.env.template text eol=lf
+
+# Documentație
+*.md text eol=lf
+*.txt text eol=lf
+
+# Fișiere binare — fără diff textual
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.gz binary
+*.tar binary
+*.zip binary
+*.7z binary
+
+# Marcare fișiere generate (exclude din diff GitHub)
+*.lock linguist-generated=true

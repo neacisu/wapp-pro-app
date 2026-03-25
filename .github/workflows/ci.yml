@@ -1,0 +1,105 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "work/**"]
+  pull_request:
+    branches: ["main"]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ──────────────────────────────────────────
+  # 1. Lint shell scripts cu ShellCheck
+  # ──────────────────────────────────────────
+  shellcheck:
+    name: ShellCheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run ShellCheck
+        uses: ludeeus/action-shellcheck@master
+        with:
+          scandir: "./evolution-wapp/scripts"
+          severity: error
+
+  # ──────────────────────────────────────────
+  # 2. Validare docker-compose.yml
+  # ──────────────────────────────────────────
+  docker-compose-validate:
+    name: Docker Compose Validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Creare .env temporar pentru validare
+        working-directory: evolution-wapp
+        run: |
+          cp .env.evolution.template .env.evolution
+          cp .env.gateway.template .env.gateway
+          # Înlocuiește placeholder-ele cu valori dummy pentru validare sintaxă
+          sed -i 's/=$/=PLACEHOLDER/g' .env.evolution
+          sed -i 's/=$/=PLACEHOLDER/g' .env.gateway
+
+      - name: Validare docker-compose.yml
+        working-directory: evolution-wapp
+        run: docker compose config --quiet
+
+  # ──────────────────────────────────────────
+  # 3. Verificare fișiere .env nu sunt commit-ate
+  # ──────────────────────────────────────────
+  check-no-secrets:
+    name: Nu există .env reale în repo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verifică că nu există .env reale
+        run: |
+          if find . -name ".env" -not -name "*.template" \
+                    -not -path "./.git/*" | grep -q .; then
+            echo "❌ EROARE: Există fișiere .env reale în repo!"
+            find . -name ".env" -not -name "*.template" -not -path "./.git/*"
+            exit 1
+          fi
+          if find . \( -name ".env.evolution" -o -name ".env.gateway" \) \
+                    -not -name "*.template" -not -path "./.git/*" | grep -q .; then
+            echo "❌ EROARE: Există fișiere .env cu secrete în repo!"
+            exit 1
+          fi
+          echo "✅ Niciun fișier .env real detectat."
+
+  # ──────────────────────────────────────────
+  # 4. Verificare structură fișiere esențiale
+  # ──────────────────────────────────────────
+  check-required-files:
+    name: Fișiere obligatorii prezente
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verifică fișierele obligatorii
+        run: |
+          required=(
+            "README.md"
+            "CONTRIBUTING.md"
+            "SECURITY.md"
+            ".gitignore"
+            ".gitattributes"
+            "evolution-wapp/docker-compose.yml"
+            "evolution-wapp/.env.evolution.template"
+            "evolution-wapp/.env.gateway.template"
+          )
+          failed=0
+          for f in "${required[@]}"; do
+            if [ ! -f "$f" ]; then
+              echo "❌ Lipsește: $f"
+              failed=1
+            else
+              echo "✅ Prezent: $f"
+            fi
+          done
+          exit $failed

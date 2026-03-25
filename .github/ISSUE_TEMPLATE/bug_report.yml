@@ -1,0 +1,67 @@
+name: Bug Report
+description: Raportează un comportament neașteptat sau o eroare
+title: "[bug]: "
+labels: ["bug", "triage"]
+assignees:
+  - neacisu
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Mulțumim că raportezi o problemă! Completează câmpurile de mai jos cât mai detaliat posibil.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Descrierea problemei
+      description: Ce se întâmplă? Ce te așteptai să se întâmple?
+      placeholder: "Ex: La repornirea containerului evolution-api, proxy-ul SOCKS5 nu se reconectează automat..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pași de reproducere
+      description: Cum poți reproduce problema?
+      placeholder: |
+        1. ...
+        2. ...
+        3. Eroare apare
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportament așteptat
+      description: Ce ar trebui să se întâmple?
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Loguri relevante
+      description: Include output din `docker compose logs` sau alte loguri relevante
+      render: shell
+
+  - type: input
+    id: version
+    attributes:
+      label: Versiune / Commit
+      description: "Commit SHA sau tag: git log -1 --oneline"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severitate
+      options:
+        - Critic (serviciu complet nefuncțional)
+        - Major (funcționalitate importantă afectată)
+        - Minor (bug cu impact redus)
+        - Cosmetic
+    validations:
+      required: true
