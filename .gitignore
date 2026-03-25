@@ -1,0 +1,8 @@
+# Variabile de mediu reale (șabloanele *.template rămân în repo)
+.env.evolution
+.env.gateway
+.env
+*.local.env
+
+# Setări locale Claude
+.claude/settings.local.json

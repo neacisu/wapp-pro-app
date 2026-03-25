@@ -1,0 +1,20 @@
+[Unit]
+Description=microsocks SOCKS5 proxy (WAPP proxy mesh)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/microsocks -i {{BIND_IP}} -p {{BIND_PORT}} -q
+User=nobody
+Group=nogroup
+Restart=always
+RestartSec=5
+LimitNOFILE=65536
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,21 @@
+[Unit]
+Description=microsocks SOCKS5 proxy spare (WAPP proxy mesh Tier 2)
+After=network-online.target {{SPARE_IP_SERVICE}}
+Wants=network-online.target
+Requires={{SPARE_IP_SERVICE}}
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/microsocks -i {{BIND_IP}} -p {{BIND_PORT}} -b {{OUTGOING_IP}} -q
+User=nobody
+Group=nogroup
+Restart=always
+RestartSec=5
+LimitNOFILE=65536
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
